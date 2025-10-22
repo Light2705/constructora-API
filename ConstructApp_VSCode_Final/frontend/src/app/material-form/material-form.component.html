@@ -1,0 +1,12 @@
+
+<mat-card>
+  <h3>{{ id ? 'Editar material' : 'Nuevo material' }}</h3>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <mat-form-field style="width:100%"><input matInput placeholder="Nombre" formControlName="name"><mat-error *ngIf="form.get('name')?.invalid">Nombre requerido</mat-error></mat-form-field>
+    <mat-form-field style="width:100%"><textarea matInput placeholder="Descripción" formControlName="description"></textarea></mat-form-field>
+    <mat-form-field style="width:100%"><input matInput type="number" placeholder="Precio" formControlName="price"></mat-form-field>
+    <mat-form-field style="width:100%"><input matInput type="number" placeholder="Cantidad" formControlName="quantity"></mat-form-field>
+    <mat-form-field style="width:100%"><mat-label>Proveedor</mat-label><mat-select formControlName="supplierId"><mat-option *ngFor="let s of suppliers" [value]="s.id">{{s.name}}</mat-option></mat-select></mat-form-field>
+    <div style="display:flex; gap:8px;"><button mat-raised-button color="primary" type="submit">Guardar</button><button mat-button type="button" (click)="router.navigate(['/materials'])">Cancelar</button></div>
+  </form>
+</mat-card>
